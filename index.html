@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AXION Agency Builder &amp; Duplication Simulator (V11)</title>
+    <style>
+        /* ==========================================================================
+           AXION AGENCY BUILDER (V11) — CLEAN LIGHT MODE & BRAND PALETTE
+           ========================================================================== */
+        :root {
+            --axion-orange: #EA5B0C;
+            --axion-orange-hover: #C2410C;
+            --axion-orange-soft: #FFF7ED;
+            --axion-orange-border: #FDBA74;
+            --axion-charcoal: #3B3734;
+            --slate-900: #0F172A;
+            --slate-800: #1E293B;
+            --slate-700: #334155;
+            --slate-600: #475569;
+            --slate-500: #64748B;
+            --slate-300: #CBD5E1;
+            --slate-200: #E2E8F0;
+            --slate-100: #F1F5F9;
+            --slate-50: #F8FAFC;
+            --emerald-800: #065F46;
+            --emerald-700: #047857;
+            --emerald-500: #10B981;
+            --emerald-100: #D1FAE5;
+            --emerald-50: #ECFDF5;
+            --purple-900: #581C87;
+            --purple-600: #7C3AED;
+            --purple-100: #F3E8FF;
+            --purple-50: #FAF5FF;
+            --amber-800: #92400E;
+            --amber-500: #F59E0B;
+            --amber-100: #FEF3C7;
+            --amber-50: #FFFBEB;
+            --radius-lg: 14px;
+            --radius-md: 10px;
+            --radius-sm: 6px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--slate-50);
+            color: var(--slate-900);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .app-header {
+            background: #FFFFFF;
+            border-bottom: 1px solid var(--slate-200);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+        }
+
+        .header-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 0;
+        }
+
+        .brand-logo-svg {
+            height: 50px;
+            width: auto;
+            display: block;
+        }
+
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .badge-version {
+            background: var(--axion-charcoal);
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            padding: 6px 12px;
+            border-radius: 8px;
+            text-transform: uppercase;
+        }
+
+        .badge-version span {
+            color: #FB923C;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 8px 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--slate-300);
+            background: #FFFFFF;
+            color: var(--slate-700);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: inherit;
+        }
+
+        .btn:hover {
+            background: var(--slate-100);
+            color: var(--slate-900);
+        }
+
+        /* Workspace Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 22px;
+            padding: 22px 0 40px;
+            align-items: start;
+        }
+
+        @media (max-width: 1060px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Sidebar Cards */
+        .panel-card {
+            background: #FFFFFF;
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+        }
+
+        .panel-title {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--slate-900);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--slate-200);
+        }
+
+        .panel-tag {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: var(--axion-orange-soft);
+            color: var(--axion-orange);
+            border: 1px solid var(--axion-orange-border);
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--slate-700);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            background: #FFFFFF;
+            border: 1px solid var(--slate-300);
+            border-radius: var(--radius-md);
+            padding: 9px 12px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--slate-900);
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--axion-orange);
+            box-shadow: 0 0 0 3px rgba(234, 91, 12, 0.14);
+        }
+
+        .preset-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-top: 7px;
+        }
+
+        .preset-btn {
+            background: var(--slate-50);
+            border: 1px solid var(--slate-300);
+            border-radius: 7px;
+            padding: 6px 4px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--slate-700);
+            cursor: pointer;
+            transition: all 0.12s ease;
+        }
+
+        .preset-btn:hover,
+        .preset-btn.active {
+            background: var(--axion-orange-soft);
+            border-color: var(--axion-orange);
+            color: var(--axion-orange);
+        }
+
+        .helper-box {
+            margin-top: 7px;
+            font-size: 11px;
+            color: var(--slate-600);
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            border-radius: 8px;
+            padding: 8px 10px;
+            line-height: 1.45;
+        }
+
+        .helper-warn {
+            margin-top: 7px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--amber-800);
+            background: var(--amber-50);
+            border: 1px solid #FDE68A;
+            border-radius: 8px;
+            padding: 7px 10px;
+            display: none;
+        }
+
+        /* KPI Summary Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 920px) {
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 520px) {
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .kpi-card {
+            background: #FFFFFF;
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+        }
+
+        .kpi-card.kpi-highlight {
+            background: var(--axion-orange-soft);
+            border-color: var(--axion-orange-border);
+        }
+
+        .kpi-card.kpi-dark {
+            background: var(--axion-charcoal);
+            border-color: var(--axion-charcoal);
+            color: #FFFFFF;
+        }
+
+        .kpi-label {
+            font-size: 10.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--slate-500);
+        }
+
+        .kpi-highlight .kpi-label {
+            color: var(--axion-orange);
+        }
+
+        .kpi-dark .kpi-label {
+            color: #FDBA74;
+        }
+
+        .kpi-value {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--slate-900);
+            margin: 8px 0 4px;
+            letter-spacing: -0.02em;
+        }
+
+        .kpi-highlight .kpi-value {
+            color: var(--axion-orange);
+        }
+
+        .kpi-dark .kpi-value {
+            color: #FFFFFF;
+        }
+
+        .kpi-sub {
+            font-size: 11px;
+            color: var(--slate-500);
+            font-weight: 600;
+        }
+
+        .kpi-dark .kpi-sub {
+            color: #FED7AA;
+        }
+
+        /* Status Strip */
+        .status-strip {
+            background: #FFFFFF;
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-lg);
+            padding: 14px 18px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .pill {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 6px;
+        }
+
+        .pill-orange {
+            background: #FFEDD5;
+            color: var(--axion-orange);
+        }
+
+        .pill-emerald {
+            background: var(--emerald-100);
+            color: var(--emerald-800);
+        }
+
+        .pill-slate {
+            background: var(--slate-200);
+            color: var(--slate-700);
+        }
+
+        /* Content Boxes (Table & Chart) */
+        .content-box {
+            background: #FFFFFF;
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+        }
+
+        .box-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .box-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--slate-900);
+        }
+
+        .box-subtitle {
+            font-size: 12px;
+            color: var(--slate-500);
+            margin-top: 2px;
+        }
+
+        /* Table Styles */
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-md);
+        }
+
+        table.sim-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            white-space: nowrap;
+            text-align: left;
+        }
+
+        table.sim-table th {
+            background: var(--slate-50);
+            color: var(--slate-900);
+            font-weight: 800;
+            padding: 11px 12px;
+            border-bottom: 2px solid var(--slate-300);
+            font-size: 11px;
+        }
+
+        table.sim-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--slate-200);
+            color: var(--slate-700);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        table.sim-table td.font-sans {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .text-right { text-align: right; }
+        .text-center { text-align: center; }
+
+        .rank-badge {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .rank-fc { background: var(--slate-100); color: var(--slate-700); border: 1px solid var(--slate-300); }
+        .rank-bp1 { background: #FFEDD5; color: var(--axion-orange); border: 1px solid var(--axion-orange-border); }
+        .rank-bp3 { background: var(--purple-100); color: var(--purple-900); border: 1px solid #D8B4FE; }
+
+        tr.row-annual-recap {
+            background: #FFF7ED;
+            border-top: 2px solid #FDBA74;
+            border-bottom: 2px solid #FDBA74;
+            font-weight: 800;
+            color: var(--slate-900);
+        }
+
+        tr.row-annual-milestone {
+            background: #FFEDD5;
+            border-top: 2px solid var(--axion-orange);
+            border-bottom: 2px solid var(--axion-orange);
+            font-weight: 900;
+            color: var(--slate-900);
+        }
+
+        .col-gb { background: rgba(250, 245, 255, 0.7); color: var(--purple-900); font-weight: 700; }
+        .col-tot { background: rgba(255, 247, 237, 0.75); color: var(--slate-900); font-weight: 800; }
+        .col-avg { background: rgba(236, 253, 245, 0.85); color: var(--emerald-800); font-weight: 900; }
+
+        /* Pure HTML/CSS Flex Stacked Bar Chart (Guaranteed Visible in Every Browser) */
+        .legend-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--slate-700);
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            width: 100%;
+            overflow-x: auto;
+            padding-top: 10px;
+        }
+
+        .bar-chart-board {
+            min-width: 680px;
+            height: 310px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 28px 16px 12px 16px;
+            background: linear-gradient(to bottom, #F8FAFC 1px, transparent 1px);
+            background-size: 100% 56px;
+            border-bottom: 2px solid var(--slate-300);
+            border-left: 1px solid var(--slate-200);
+            border-radius: 8px 8px 0 0;
+        }
+
+        .bar-col {
+            flex: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .bar-col:hover .bar-stack {
+            filter: brightness(1.06);
+            transform: translateY(-2px);
+        }
+
+        .bar-top-label {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--slate-900);
+            margin-bottom: 5px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .bar-stack {
+            width: 62%;
+            max-width: 52px;
+            min-width: 28px;
+            display: flex;
+            flex-direction: column-reverse;
+            border-radius: 5px 5px 0 0;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+
+        .bar-seg {
+            width: 100%;
+            transition: height 0.25s ease;
+        }
+
+        .bar-x-labels {
+            min-width: 680px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 16px 0 16px;
+        }
+
+        .bar-x-item {
+            flex: 1;
+            text-align: center;
+        }
+
+        .bar-x-yr {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--slate-900);
+        }
+
+        .bar-x-team {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--slate-500);
+        }
+
+        .chart-tooltip {
+            position: absolute;
+            background: rgba(15, 23, 42, 0.96);
+            color: #FFFFFF;
+            padding: 10px 13px;
+            border-radius: 10px;
+            font-size: 11px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.12s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+            z-index: 30;
+            min-width: 225px;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        .formula-footer {
+            background: #FFFFFF;
+            border-top: 1px solid var(--slate-200);
+            padding: 24px 0 36px;
+            margin-top: 12px;
+        }
+
+        .formula-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .formula-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .formula-card {
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            font-size: 11.5px;
+            color: var(--slate-600);
+            line-height: 1.55;
+        }
+
+        .formula-card h4 {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--axion-orange);
+            margin-bottom: 6px;
+        }
+
+        .error-banner {
+            background: #FEF2F2;
+            border: 1px solid #FCA5A5;
+            color: #991B1B;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--axion-charcoal);
+            color: #FFFFFF;
+            padding: 11px 16px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transform: translateY(16px);
+            pointer-events: none;
+            transition: all 0.22s ease;
+            z-index: 50;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================================================
+         1. HEADER & OFFICIAL AX/ON LOGO
+         ====================================================================== -->
+    <header class="app-header">
+        <div class="container header-inner">
+            <div class="brand-wrap">
+                <svg class="brand-logo-svg" viewBox="0 0 390 122" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AXION — Build Leaders. Change Lives.">
+                    <!-- Chevron A (Inverted-V without crossbar) -->
+                    <path d="M14 78L41 13H55L82 78H67L48 30L29 78H14Z" fill="#3B3734"/>
+                    <!-- X -->
+                    <path d="M88 13H104L122 39L140 13H156L130 45.5L158 78H142L122 52.5L102 78H86L114 45.5L88 13Z" fill="#3B3734"/>
+                    <!-- Vibrant AXION Orange Diagonal Slash / -->
+                    <path d="M190 5H206L175 90H159L190 5Z" fill="#EA5B0C"/>
+                    <!-- O -->
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M247 11C226.565 11 210 26.4462 210 45.5C210 64.5538 226.565 80 247 80C267.435 80 284 64.5538 284 45.5C284 26.4462 267.435 11 247 11ZM247 24C234.297 24 224 33.6259 224 45.5C224 57.3741 234.297 67 247 67C259.703 67 270 57.3741 270 45.5C270 33.6259 259.703 24 247 24Z" fill="#3B3734"/>
+                    <!-- N -->
+                    <path d="M300 78V13H314L352 58V13H366V78H352L314 33V78H300Z" fill="#3B3734"/>
+                    <!-- Tagline -->
+                    <text x="190" y="110" text-anchor="middle" fill="#3B3734" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19.5" font-weight="600" letter-spacing="0.35">Build Leaders. Change Lives.</text>
+                </svg>
+            </div>
+
+            <div class="header-actions">
+                <span class="badge-version"><span>V11</span> &bull; AGENCY BUILDER</span>
+                <button type="button" class="btn" onclick="copySummary()">Salin Ringkasan</button>
+                <button type="button" class="btn" onclick="resetDefaults()">Reset</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         2. MAIN SIMULATOR WORKSPACE
+         ====================================================================== -->
+    <main class="container main-grid">
+
+        <!-- LEFT CONTROL PANEL -->
+        <aside>
+            <div class="panel-card">
+                <div class="panel-title">
+                    <span>1. Produk &amp; Cara Bayar Premi</span>
+                    <span class="panel-tag">MSIG Life</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="productSelect">
+                        <span>Produk Asuransi</span>
+                    </label>
+                    <select id="productSelect" class="form-control" onchange="runSimulation()">
+                        <option value="secure60" selected>SECURE 60 MPP 5 (FYC 20% | SYC 15%)</option>
+                        <option value="spi60">SPI 60 MPP 5 (FYC 15% | SYC 7%)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="paymentModeSelect">
+                        <span>Cara Bayar Premi Nasabah</span>
+                    </label>
+                    <select id="paymentModeSelect" class="form-control" onchange="runSimulation()">
+                        <option value="annual" selected>Tahunan (Annual - Langsung Cair)</option>
+                        <option value="monthly">Bulanan (Monthly - Cair Per Bulan)</option>
+                    </select>
+                    <div id="paymentHelper" class="helper-box">
+                        <strong>Tahunan:</strong> Komisi tahunan cair penuh di bulan closing; SYC cair di tahun ke-2.
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <div class="panel-title">
+                    <span>2. Produksi &amp; Duplikasi Tim</span>
+                    <span class="panel-tag">10 Tahun</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="wapeSelect">
+                        <span>Target WAPE per Agen / Siklus</span>
+                        <span id="wapeBadge" style="color: #EA5B0C; font-family: monospace;">216 Jt (362)</span>
+                    </label>
+                    <select id="wapeSelect" class="form-control" onchange="runSimulation()">
+                        <option value="100000000">100 Jt</option>
+                        <option value="200000000">200 Jt</option>
+                        <option value="216000000" selected>216 Jt (362)</option>
+                    </select>
+                    <div class="preset-row">
+                        <button type="button" class="preset-btn" data-val="100000000" onclick="applyWapePreset(100000000)">100 Jt</button>
+                        <button type="button" class="preset-btn" data-val="200000000" onclick="applyWapePreset(200000000)">200 Jt</button>
+                        <button type="button" class="preset-btn active" data-val="216000000" onclick="applyWapePreset(216000000)">216 Jt (362)</button>
+                    </div>
+                    <div id="wapeMonthlyHelper" class="helper-box">
+                        WAPE Bulanan: <strong>Rp 36,0 Jt / bln</strong> &rarr; Tiering MPB Pribadi: <strong>30% dari FYC</strong>.
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="cycleSelect">
+                        <span>Durasi Siklus Produksi &amp; Rekrutmen</span>
+                    </label>
+                    <select id="cycleSelect" class="form-control" onchange="onCycleChange()">
+                        <option value="6" selected>Setiap 6 Bulan (2 Siklus / Tahun)</option>
+                        <option value="12">Setiap 1 Tahun (1 Siklus / Tahun)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="recruitSelect">
+                        <span>Jumlah Rekrutmen per Siklus</span>
+                    </label>
+                    <select id="recruitSelect" class="form-control" onchange="runSimulation()">
+                        <option id="optRecruit2" value="2" selected>2 Agen Baru / Siklus</option>
+                        <option value="3">3 Agen Baru / Siklus</option>
+                        <option value="4">4 Agen Baru / Siklus</option>
+                    </select>
+                    <div id="recruitLockNotice" class="helper-warn">
+                        Pada siklus <strong>Setiap 1 Tahun</strong>, opsi 2 agen dinonaktifkan otomatis (minimal 3 agen/tahun).
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="capSelect">
+                        <span>Batas Rekrutmen Direct</span>
+                    </label>
+                    <select id="capSelect" class="form-control" onchange="runSimulation()">
+                        <option value="unlimited" selected>Terus Menerus (Tanpa Batas)</option>
+                        <option value="6">Maksimal 6 Direct Rekrut</option>
+                        <option value="12">Maksimal 12 Direct Rekrut</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="closingModeSelect">
+                        <span>Mode Konsistensi Produksi</span>
+                    </label>
+                    <select id="closingModeSelect" class="form-control" onchange="runSimulation()">
+                        <option value="annual" selected>Konsisten Setiap Tahun</option>
+                        <option value="once">1x Target Saja (Fondasi Awal)</option>
+                    </select>
+                    <div id="closingHelper" class="helper-box">
+                        <strong>Konsisten Setiap Tahun:</strong> Anda &amp; setiap agen aktif closing rutin setiap tahun di samping duplikasi tim.
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- RIGHT VISUAL OUTPUTS & 10-YEAR TABLE -->
+        <section>
+            <div id="runtimeErrorBanner" class="error-banner"></div>
+
+            <!-- 4 KPI Summary Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label">Rata-Rata / Bulan (Tahun ke-1)</div>
+                    <div id="kpiYear1" class="kpi-value">Rp 0</div>
+                    <div id="kpiYear1Sub" class="kpi-sub">Total Tahun 1: Rp 0</div>
+                </div>
+
+                <div class="kpi-card kpi-highlight">
+                    <div class="kpi-label">Rata-Rata / Bulan (Tahun ke-5)</div>
+                    <div id="kpiYear5" class="kpi-value">Rp 0</div>
+                    <div id="kpiYear5Sub" class="kpi-sub">Total Tahun 5: Rp 0</div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-label">Rata-Rata / Bulan (Tahun ke-10)</div>
+                    <div id="kpiYear10" class="kpi-value">Rp 0</div>
+                    <div id="kpiYear10Sub" class="kpi-sub">Total Tahun 10: Rp 0</div>
+                </div>
+
+                <div class="kpi-card kpi-dark">
+                    <div class="kpi-label">Total Akumulasi 10 Tahun</div>
+                    <div id="kpiTotal10" class="kpi-value">Rp 0</div>
+                    <div id="kpiTotal10Sub" class="kpi-sub">Total Jaringan: 0 Agen</div>
+                </div>
+            </div>
+
+            <!-- Qualification & Active Rule Strip -->
+            <div class="status-strip">
+                <div>
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                        <span style="font-size: 11px; font-weight: 800; color: #0F172A;">STATUS QLB KUARTALAN:</span>
+                        <span id="qlbTierPill" class="pill pill-orange">Tier 2 (20% QLB)</span>
+                        <span style="color: #CBD5E1;">|</span>
+                        <span style="font-size: 11px; font-weight: 800; color: #0F172A;">BONUS PRIBADI:</span>
+                        <span id="personalBonusPill" class="pill pill-emerald">MPB 30% + MYB 50% + MCB 25%</span>
+                    </div>
+                    <p id="qlbDetailText" style="font-size: 11.5px; color: #475569; margin-top: 5px;">
+                        Evaluasi kuartal kalender (Mar, Jun, Sep, Des) dari Direct Unit (Pribadi + Direct FC &ge; Rp 50 Jt/kuartal).
+                    </p>
+                </div>
+                <div style="font-size: 11px; font-weight: 700; color: #334155; background: #F8FAFC; border: 1px solid #E2E8F0; padding: 7px 11px; border-radius: 9px;">
+                    <span id="activeConfigSummary">SECURE 60 MPP 5 (20%/15%) &bull; Tahunan &bull; 2 Agen / 6 Bln</span>
+                </div>
+            </div>
+
+            <!-- 10-YEAR PROJECTION TABLE (SEMESTER 1-20 + REKAP TAHUN KE-X) -->
+            <div class="content-box">
+                <div class="box-header">
+                    <div>
+                        <div id="tableBoxTitle" class="box-title">Tabel Proyeksi Income 10 Tahun (Semester 1–20 &amp; Rekap Tahunan)</div>
+                        <div id="tableBoxSubtitle" class="box-subtitle">
+                            Setiap periode 6 bulan (Semester 1–20) diikuti baris sorotan <strong>REKAP TAHUN KE-X (12 BULAN)</strong> dengan total tahunan dan <strong>Rata-Rata / Bulan</strong>.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="sim-table">
+                        <thead>
+                            <tr>
+                                <th id="tablePeriodHeader">Periode (6 Bulan)</th>
+                                <th class="text-center">Jenjang Karir</th>
+                                <th class="text-right">Tim Aktif (FC / BP)</th>
+                                <th class="text-right">Personal Income<br><span style="font-weight:500; color:#64748B; font-size:9.5px;">(FYC+MPB+MYB+MCB+SYC)</span></th>
+                                <th class="text-right">Overriding (OR)</th>
+                                <th class="text-right">QLB (Kuartalan)</th>
+                                <th class="text-right col-gb">Generation Bonus (GB)</th>
+                                <th class="text-right col-tot">Total Income Periode</th>
+                                <th class="text-right col-avg">Rata-Rata / Bulan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projectionTableBody">
+                            <!-- Rendered immediately on load -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SINGLE ANNUAL COMPOSITION CHART STRICTLY BELOW PROJECTION TABLE -->
+            <div class="content-box">
+                <div class="box-header">
+                    <div>
+                        <div class="box-title">Grafik Komposisi Income Tahunan (Tahun ke-1 s.d. Tahun ke-10)</div>
+                        <div class="box-subtitle">Arahkan kursor (hover) ke setiap batang tahunan untuk melihat rincian komponen income.</div>
+                    </div>
+                    <div class="legend-row">
+                        <span class="legend-item"><span class="legend-dot" style="background:#10B981;"></span>Personal Income</span>
+                        <span class="legend-item"><span class="legend-dot" style="background:#EA5B0C;"></span>Overriding (OR)</span>
+                        <span class="legend-item"><span class="legend-dot" style="background:#F59E0B;"></span>QLB Kuartalan</span>
+                        <span class="legend-item"><span class="legend-dot" style="background:#7C3AED;"></span>Generation Bonus (GB)</span>
+                    </div>
+                </div>
+
+                <div class="chart-wrapper" id="chartWrapper">
+                    <div id="chartTooltip" class="chart-tooltip"></div>
+                    <div id="annualChartContainer"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================================================================
+         3. TRANSPARENCY FOOTER
+         ====================================================================== -->
+    <footer class="formula-footer">
+        <div class="container">
+            <div class="formula-grid">
+                <div class="formula-card">
+                    <h4>1. Personal Income (Penjualan Pribadi)</h4>
+                    <div id="footerProductRule">
+                        &bull; <strong>Produk Aktif:</strong> SECURE 60 MPP 5 (FYC 20% | SYC 15%).<br>
+                        &bull; <strong>MPB:</strong> 30% FYC (&ge;30 Jt/bln), 20% (&ge;15 Jt/bln), 10% (&ge;7,5 Jt/bln).<br>
+                        &bull; <strong>MYB:</strong> 50% &times; (Total FYC 6 Bln &minus; Total MPB 6 Bln).<br>
+                        &bull; <strong>MCB (Bulan 4–6):</strong> 25% &times; MPB Bulan 4–6.
+                    </div>
+                </div>
+                <div class="formula-card">
+                    <h4>2. Overriding (OR) &amp; QLB Kuartalan</h4>
+                    &bull; <strong>Basis Murni FYC &amp; SYC:</strong> Tidak dipengaruhi MPB, MYB, maupun MCB.<br>
+                    &bull; <strong>Overriding (OR):</strong> BP1 (12% FYC / 6% SYC Direct FC); BP3 (22% FYC / 11% SYC Direct FC + 10% FYC / 5% SYC Direct BP1).<br>
+                    &bull; <strong>QLB (Kuartal Kalender Mar, Jun, Sep, Des):</strong> Dari Direct Unit (Pribadi + Direct FC &ge;50 Jt/kuartal): 10% (&ge;2 prod &amp; &ge;150 Jt), 20% (&ge;4 prod &amp; &ge;250 Jt), 30% (&ge;6 prod &amp; &ge;350 Jt).
+                </div>
+                <div class="formula-card">
+                    <h4>3. Jenjang Karir &amp; Generation Bonus (BP3)</h4>
+                    &bull; <strong>Siklus 1:</strong> Produksi pribadi fondasi (0 rekrut) &rarr; promosi <strong>BP1</strong> (&ge;200 Jt WAPE dalam 6 bln).<br>
+                    &bull; <strong>Siklus 2+:</strong> Rekrutmen &amp; duplikasi dimulai &rarr; promosi <strong>BP3</strong> (&ge;600 Jt WAPE kumulatif 12 bln).<br>
+                    &bull; <strong>Generation Bonus (Gen 1–8 BP3):</strong> Gen 1: 10% FYC / 5% SYC, Gen 2: 8% / 4%, Gen 3: 6% / 3%, Gen 4: 4% / 2%, Gen 5–8: 2% / 1%.
+                </div>
+            </div>
+            <div style="text-align: center; font-size: 12px; color: #64748B;">
+                <strong style="color: #3B3734;">AX<span style="color: #EA5B0C;">/</span>ON — Build Leaders. Change Lives.</strong> &bull; AXION Agency Builder &amp; Duplication Simulator (V11)
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast">Berhasil!</div>
+
+    <!-- ======================================================================
+         4. SELF-CONTAINED 120-MONTH SIMULATION ENGINE
+         ====================================================================== -->
+    <script>
+        (function () {
+            "use strict";
+
+            var lastAnnualSummary = [];
+
+            function formatRupiah(val) {
+                var num = Math.round(Number(val) || 0);
+                return "Rp " + num.toLocaleString("id-ID");
+            }
+
+            function formatShort(val) {
+                var num = Number(val) || 0;
+                if (num === 0) return "Rp 0";
+                if (num >= 1e12) return "Rp " + (num / 1e12).toFixed(2).replace(".", ",") + " T";
+                if (num >= 1e9) return "Rp " + (num / 1e9).toFixed(2).replace(".", ",") + " M";
+                if (num >= 1e6) return "Rp " + (num / 1e6).toFixed(1).replace(".", ",") + " Jt";
+                return formatRupiah(num);
+            }
+
+            function showToast(msg) {
+                var el = document.getElementById("toast");
+                if (!el) return;
+                el.textContent = msg;
+                el.classList.add("show");
+                setTimeout(function () {
+                    el.classList.remove("show");
+                }, 2600);
+            }
+
+            window.applyWapePreset = function (amount) {
+                var sel = document.getElementById("wapeSelect");
+                if (sel) sel.value = String(amount);
+                var btns = document.querySelectorAll(".preset-btn");
+                for (var i = 0; i < btns.length; i++) {
+                    var bVal = Number(btns[i].getAttribute("data-val"));
+                    if (bVal === Number(amount)) {
+                        btns[i].classList.add("active");
+                    } else {
+                        btns[i].classList.remove("active");
+                    }
+                }
+                window.runSimulation();
+            };
+
+            window.onCycleChange = function () {
+                var cycleSel = document.getElementById("cycleSelect");
+                var opt2 = document.getElementById("optRecruit2");
+                var recSel = document.getElementById("recruitSelect");
+                var warnBox = document.getElementById("recruitLockNotice");
+
+                if (cycleSel && cycleSel.value === "12") {
+                    if (opt2) opt2.disabled = true;
+                    if (recSel && recSel.value === "2") {
+                        recSel.value = "3";
+                    }
+                    if (warnBox) warnBox.style.display = "block";
+                } else {
+                    if (opt2) opt2.disabled = false;
+                    if (warnBox) warnBox.style.display = "none";
+                }
+                window.runSimulation();
+            };
+
+            window.resetDefaults = function () {
+                document.getElementById("productSelect").value = "secure60";
+                document.getElementById("paymentModeSelect").value = "annual";
+                document.getElementById("wapeSelect").value = "216000000";
+                document.getElementById("cycleSelect").value = "6";
+                var opt2 = document.getElementById("optRecruit2");
+                if (opt2) opt2.disabled = false;
+                document.getElementById("recruitSelect").value = "2";
+                document.getElementById("recruitLockNotice").style.display = "none";
+                document.getElementById("capSelect").value = "unlimited";
+                document.getElementById("closingModeSelect").value = "annual";
+                window.runSimulation();
+                showToast("Pengaturan dikembalikan ke standar awal.");
+            };
+
+            window.copySummary = function () {
+                if (!lastAnnualSummary || lastAnnualSummary.length === 0) return;
+                var y1 = lastAnnualSummary[0];
+                var y5 = lastAnnualSummary[4];
+                var y10 = lastAnnualSummary[9];
+                var total10 = 0;
+                for (var i = 0; i < lastAnnualSummary.length; i++) {
+                    total10 += lastAnnualSummary[i].total;
+                }
+                var lines = [
+                    "AXION AGENCY BUILDER (V11) — RINGKASAN PROYEKSI 10 TAHUN",
+                    "Tahun ke-1 : Total " + formatRupiah(y1.total) + " | Rata-rata " + formatRupiah(y1.avgMonthly) + "/bln",
+                    "Tahun ke-5 : Total " + formatRupiah(y5.total) + " | Rata-rata " + formatRupiah(y5.avgMonthly) + "/bln",
+                    "Tahun ke-10: Total " + formatRupiah(y10.total) + " | Rata-rata " + formatRupiah(y10.avgMonthly) + "/bln (" + y10.teamSize.toLocaleString("id-ID") + " agen)",
+                    "Total Akumulasi 10 Tahun: " + formatRupiah(total10)
+                ];
+                var text = lines.join("\n");
+                var ta = document.createElement("textarea");
+                ta.value = text;
+                ta.style.position = "fixed";
+                ta.style.left = "-9999px";
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand("copy");
+                    showToast("Ringkasan 10 tahun berhasil disalin!");
+                } catch (e) {
+                    showToast("Gagal menyalin teks.");
+                }
+                document.body.removeChild(ta);
+            };
+
+            /**
+             * Core 120-Month (10-Year) Cohort & Compensation Simulation Engine
+             */
+            window.runSimulation = function () {
+                var errBanner = document.getElementById("runtimeErrorBanner");
+                if (errBanner) errBanner.style.display = "none";
+
+                try {
+                    var productKey = document.getElementById("productSelect").value;
+                    var wapeTarget = Number(document.getElementById("wapeSelect").value) || 216000000;
+                    var cycleMonths = parseInt(document.getElementById("cycleSelect").value, 10) || 6;
+                    var recruitCount = parseInt(document.getElementById("recruitSelect").value, 10) || 2;
+                    var capVal = document.getElementById("capSelect").value;
+                    var closingMode = document.getElementById("closingModeSelect").value;
+                    var paymentMode = document.getElementById("paymentModeSelect").value;
+
+                    var fycRate = (productKey === "secure60") ? 0.20 : 0.15;
+                    var sycRate = (productKey === "secure60") ? 0.15 : 0.07;
+                    var prodLabel = (productKey === "secure60")
+                        ? "SECURE 60 MPP 5 (FYC 20% | SYC 15%)"
+                        : "SPI 60 MPP 5 (FYC 15% | SYC 7%)";
+
+                    // Sync preset button highlight
+                    var presetBtns = document.querySelectorAll(".preset-btn");
+                    for (var pb = 0; pb < presetBtns.length; pb++) {
+                        var pv = Number(presetBtns[pb].getAttribute("data-val"));
+                        if (pv === wapeTarget) presetBtns[pb].classList.add("active");
+                        else presetBtns[pb].classList.remove("active");
+                    }
+
+                    var badgeEl = document.getElementById("wapeBadge");
+                    if (badgeEl) {
+                        badgeEl.textContent = (wapeTarget === 216000000) ? "216 Jt (362)" : formatShort(wapeTarget);
+                    }
+
+                    // Monthly WAPE & Personal MPB tiering
+                    var monthlyWapeRate = wapeTarget / cycleMonths;
+                    var mpbRate = 0;
+                    if (monthlyWapeRate >= 30000000) mpbRate = 0.30;
+                    else if (monthlyWapeRate >= 15000000) mpbRate = 0.20;
+                    else if (monthlyWapeRate >= 7500000) mpbRate = 0.10;
+
+                    var mpbPct = Math.round(mpbRate * 100);
+                    document.getElementById("wapeMonthlyHelper").innerHTML =
+                        "WAPE Bulanan (" + formatShort(wapeTarget) + " &divide; " + cycleMonths + " bln): <strong>" + formatShort(monthlyWapeRate) + " / bln</strong> &rarr; Tiering MPB Pribadi: <strong>" + mpbPct + "% dari FYC</strong>.";
+
+                    document.getElementById("personalBonusPill").textContent = "MPB " + mpbPct + "% + MYB 50% + MCB 25%";
+
+                    document.getElementById("paymentHelper").innerHTML = (paymentMode === "annual")
+                        ? "<strong>Tahunan:</strong> Komisi tahunan cair penuh di bulan closing; SYC cair 12 bulan kemudian."
+                        : "<strong>Bulanan:</strong> Komisi tahunan &amp; SYC dibayarkan bertahap 1/12 setiap bulan seiring pembayaran premi bulanan.";
+
+                    document.getElementById("closingHelper").innerHTML = (closingMode === "annual")
+                        ? "<strong>Konsisten Setiap Tahun:</strong> Anda &amp; setiap agen aktif melakukan closing rutin setiap tahun di samping duplikasi tim."
+                        : "<strong>1x Target Saja (Fondasi Awal):</strong> Anda &amp; setiap agen baru closing 1 siklus pertama untuk promosi BP1, lalu fokus membangun tim.";
+
+                    document.getElementById("footerProductRule").innerHTML =
+                        "&bull; <strong>Produk Aktif:</strong> " + prodLabel + ".<br>" +
+                        "&bull; <strong>MPB:</strong> 30% FYC (&ge;30 Jt/bln), 20% (&ge;15 Jt/bln), 10% (&ge;7,5 Jt/bln).<br>" +
+                        "&bull; <strong>MYB:</strong> 50% &times; (Total FYC 6 Bln &minus; Total MPB 6 Bln).<br>" +
+                        "&bull; <strong>MCB (Bulan 4–6):</strong> 25% &times; MPB Bulan 4–6.";
+
+                    var maxDirectCap = (capVal === "unlimited") ? Infinity : parseInt(capVal, 10);
+
+                    // Generation Bonus rates for BP3 leader across Gen 1..8 BP3 downlines
+                    var gbFycRates = [0, 0.10, 0.08, 0.06, 0.04, 0.02, 0.02, 0.02, 0.02];
+                    var gbSycRates = [0, 0.05, 0.04, 0.03, 0.02, 0.01, 0.01, 0.01, 0.01];
+
+                    // Track cohorts by birthMonth (1..120) and generation (0 = Founder, 1..8 = Downlines)
+                    var cohorts = [
+                        {
+                            id: 0,
+                            gen: 0,
+                            birthMonth: 1,
+                            count: 1,
+                            rank: "FC",
+                            cumPersonalWape: 0,
+                            wapeHistory: [], // 121-slot monthly WAPE per agent
+                            directRecruited: 0
+                        }
+                    ];
+
+                    // Cashflow payout buckets for months 1..120
+                    var cfPersonal = new Array(121).fill(0);
+                    var cfOR = new Array(121).fill(0);
+                    var cfQLB = new Array(121).fill(0);
+                    var cfGB = new Array(121).fill(0);
+
+                    // Helper to schedule a policy commission stream (Annual upfront vs Monthly 1/12 installments)
+                    function scheduleCommission(targetArray, closeMonth, fycAmount, sycAmount) {
+                        if (paymentMode === "annual") {
+                            if (closeMonth <= 120) targetArray[closeMonth] += fycAmount;
+                            if (closeMonth + 12 <= 120) targetArray[closeMonth + 12] += sycAmount;
+                        } else {
+                            var fycPart = fycAmount / 12;
+                            var sycPart = sycAmount / 12;
+                            for (var k = 0; k < 12; k++) {
+                                if (closeMonth + k <= 120) targetArray[closeMonth + k] += fycPart;
+                                if (closeMonth + 12 + k <= 120) targetArray[closeMonth + 12 + k] += sycPart;
+                            }
+                        }
+                    }
+
+                    // Track semester snapshots (1..20)
+                    var semSnapshots = [];
+
+                    for (var m = 1; m <= 120; m++) {
+                        // 1. Spawn new recruits at start of Cycle 2+ (Month 7, 13, 19... for 6m; Month 13, 25, 37... for 12m)
+                        var newCohorts = [];
+                        for (var cIdx = 0; cIdx < cohorts.length; cIdx++) {
+                            var parent = cohorts[cIdx];
+                            if (parent.gen >= 8) continue;
+                            var ageMonths = m - parent.birthMonth; // 0 in birth month
+                            if (ageMonths >= cycleMonths && (ageMonths % cycleMonths === 0)) {
+                                if (parent.directRecruited < maxDirectCap) {
+                                    var allowed = Math.min(recruitCount, maxDirectCap - parent.directRecruited);
+                                    if (allowed > 0) {
+                                        parent.directRecruited += allowed;
+                                        newCohorts.push({
+                                            id: cohorts.length + newCohorts.length,
+                                            gen: parent.gen + 1,
+                                            birthMonth: m,
+                                            count: parent.count * allowed,
+                                            rank: "FC",
+                                            cumPersonalWape: 0,
+                                            wapeHistory: [],
+                                            directRecruited: 0
+                                        });
+                                    }
+                                }
+                            }
+                        }
+                        for (var nc = 0; nc < newCohorts.length; nc++) {
+                            cohorts.push(newCohorts[nc]);
+                        }
+
+                        var founder = cohorts[0];
+                        var founderRankAtStart = founder.rank;
+
+                        // 2. Monthly Production & Cashflow Scheduling for Month m
+                        var directFcWapeThisMonth = 0;
+                        var directBp1WapeThisMonth = 0;
+                        var bp3WapeByGenThisMonth = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+
+                        for (var i = 0; i < cohorts.length; i++) {
+                            var coh = cohorts[i];
+                            var age = m - coh.birthMonth; // 0..119
+                            var inFirstCycle = (age < cycleMonths);
+
+                            // Determine if cohort produces in month m
+                            var producesNow = false;
+                            if (closingMode === "once") {
+                                producesNow = inFirstCycle;
+                            } else {
+                                // Consistent every year
+                                if (cycleMonths === 12) {
+                                    producesNow = true; // 18M every month for 216M/yr
+                                } else {
+                                    // 6-month cycle: first 6 months of each 12-month anniversary year (age % 12 < 6)
+                                    producesNow = ((age % 12) < 6);
+                                }
+                            }
+
+                            var unitMonthlyWape = producesNow ? monthlyWapeRate : 0;
+                            coh.wapeHistory[m] = unitMonthlyWape;
+                            coh.cumPersonalWape += unitMonthlyWape;
+
+                            var totalCohWape = unitMonthlyWape * coh.count;
+                            var unitFyc = unitMonthlyWape * fycRate;
+                            var unitSyc = unitMonthlyWape * sycRate;
+
+                            if (coh.gen === 0) {
+                                // FOUNDER PERSONAL INCOME (FYC + MPB + MYB + MCB + SYC)
+                                if (unitMonthlyWape > 0) {
+                                    var unitMpb = unitFyc * mpbRate;
+                                    // Schedule FYC + MPB + SYC
+                                    scheduleCommission(cfPersonal, m, unitFyc + unitMpb, unitSyc);
+                                }
+
+                                // Check 6-month period boundary (m % 6 === 0) for MYB & MCB payout
+                                if (m % 6 === 0) {
+                                    var halfStart = m - 5;
+                                    var halfFycTotal = 0;
+                                    var halfMpbTotal = 0;
+                                    var m4to6MpbTotal = 0;
+                                    for (var hm = halfStart; hm <= m; hm++) {
+                                        var wHm = coh.wapeHistory[hm] || 0;
+                                        var fHm = wHm * fycRate;
+                                        var mpbHm = fHm * mpbRate;
+                                        halfFycTotal += fHm;
+                                        halfMpbTotal += mpbHm;
+                                        if (hm >= m - 2) {
+                                            m4to6MpbTotal += mpbHm;
+                                        }
+                                    }
+                                    if (halfFycTotal > 0) {
+                                        var mybBonus = 0.50 * (halfFycTotal - halfMpbTotal);
+                                        var mcbBonus = 0.25 * m4to6MpbTotal;
+                                        if (paymentMode === "annual") {
+                                            cfPersonal[m] += (mybBonus + mcbBonus);
+                                        } else {
+                                            // Under monthly payment mode, collected share in closing half is 21/72; remaining 51/72 settles in next half
+                                            cfPersonal[m] += (mybBonus + mcbBonus) * (21 / 72);
+                                            if (m + 6 <= 120) {
+                                                cfPersonal[m + 6] += (mybBonus + mcbBonus) * (51 / 72);
+                                            }
+                                        }
+                                    }
+                                }
+                            } else if (coh.gen === 1) {
+                                if (coh.rank === "FC") {
+                                    directFcWapeThisMonth += totalCohWape;
+                                } else if (coh.rank === "BP1") {
+                                    directBp1WapeThisMonth += totalCohWape;
+                                } else if (coh.rank === "BP3") {
+                                    bp3WapeByGenThisMonth[1] += totalCohWape;
+                                }
+                            } else if (coh.gen >= 2 && coh.gen <= 8) {
+                                bp3WapeByGenThisMonth[coh.gen] += totalCohWape;
+                            }
+                        }
+
+                        // 3. Leader Overriding (OR) — Strictly from FYC & SYC (never MPB/MYB/MCB)
+                        if (founderRankAtStart === "BP1") {
+                            var orFycBp1 = (directFcWapeThisMonth * fycRate) * 0.12;
+                            var orSycBp1 = (directFcWapeThisMonth * sycRate) * 0.06;
+                            scheduleCommission(cfOR, m, orFycBp1, orSycBp1);
+                        } else if (founderRankAtStart === "BP3") {
+                            var orFycBp3 = ((directFcWapeThisMonth * fycRate) * 0.22) + ((directBp1WapeThisMonth * fycRate) * 0.10);
+                            var orSycBp3 = ((directFcWapeThisMonth * sycRate) * 0.11) + ((directBp1WapeThisMonth * sycRate) * 0.05);
+                            scheduleCommission(cfOR, m, orFycBp3, orSycBp3);
+                        }
+
+                        // 4. Generation Bonus (GB) — BP3 Leader across BP3 Downline Generations 1..8
+                        if (founderRankAtStart === "BP3") {
+                            var gbFycTotal = 0;
+                            var gbSycTotal = 0;
+                            for (var g = 1; g <= 8; g++) {
+                                if (bp3WapeByGenThisMonth[g] > 0) {
+                                    gbFycTotal += (bp3WapeByGenThisMonth[g] * fycRate) * gbFycRates[g];
+                                    gbSycTotal += (bp3WapeByGenThisMonth[g] * sycRate) * gbSycRates[g];
+                                }
+                            }
+                            if (gbFycTotal > 0 || gbSycTotal > 0) {
+                                scheduleCommission(cfGB, m, gbFycTotal, gbSycTotal);
+                            }
+                        }
+
+                        // 5. Quarterly Leader Bonus (QLB) — Calendar Quarter Ends (Month 3, 6, 9, 12, ...)
+                        // Evaluates ONLY Founder's personal WAPE + direct agents who are still FC
+                        if (m % 3 === 0 && founderRankAtStart !== "FC") {
+                            var qStart = m - 2;
+                            var founderQWape = 0;
+                            for (var qm = qStart; qm <= m; qm++) {
+                                founderQWape += (founder.wapeHistory[qm] || 0);
+                            }
+
+                            var qualifiedProducers = 0;
+                            var totalDirectUnitQWape = 0;
+
+                            if (founderQWape >= 50000000) {
+                                qualifiedProducers += 1;
+                                totalDirectUnitQWape += founderQWape;
+                            }
+
+                            for (var dIdx = 1; dIdx < cohorts.length; dIdx++) {
+                                var dCoh = cohorts[dIdx];
+                                if (dCoh.gen === 1 && dCoh.rank === "FC") {
+                                    var unitQWape = 0;
+                                    for (var dqm = qStart; dqm <= m; dqm++) {
+                                        unitQWape += (dCoh.wapeHistory[dqm] || 0);
+                                    }
+                                    if (unitQWape >= 50000000) {
+                                        qualifiedProducers += dCoh.count;
+                                        totalDirectUnitQWape += (unitQWape * dCoh.count);
+                                    }
+                                }
+                            }
+
+                            var qlbTierRate = 0;
+                            if (qualifiedProducers >= 6 && totalDirectUnitQWape >= 350000000) {
+                                qlbTierRate = 0.30;
+                            } else if (qualifiedProducers >= 4 && totalDirectUnitQWape >= 250000000) {
+                                qlbTierRate = 0.20;
+                            } else if (qualifiedProducers >= 2 && totalDirectUnitQWape >= 150000000) {
+                                qlbTierRate = 0.10;
+                            }
+
+                            if (qlbTierRate > 0 && totalDirectUnitQWape > 0) {
+                                var directUnitQFyc = totalDirectUnitQWape * fycRate;
+                                var qlbBonus = directUnitQFyc * qlbTierRate;
+                                if (paymentMode === "annual") {
+                                    cfQLB[m] += qlbBonus;
+                                } else {
+                                    cfQLB[m] += qlbBonus * (21 / 72);
+                                    if (m + 6 <= 120) cfQLB[m + 6] += qlbBonus * (51 / 72);
+                                }
+                            }
+                        }
+
+                        // 6. Career Promotions at End of Month m
+                        // 6-Month Cycle: FC -> BP1 (>= 200M WAPE in 6 mos), BP1 -> BP3 (>= 600M group WAPE in 12 mos)
+                        // 1-Year Cycle: FC -> BP1 (>= 200M WAPE in 12 mos / 1 yr), BP1 -> BP3 after 12 mos as BP1 (>= 600M group WAPE)
+                        for (var pIdx = 0; pIdx < cohorts.length; pIdx++) {
+                            var pCoh = cohorts[pIdx];
+                            var monthsActive = m - pCoh.birthMonth + 1;
+
+                            if (pCoh.rank === "FC") {
+                                if (cycleMonths === 12) {
+                                    // 1-Year Cycle: evaluate 12-month personal WAPE at end of full 12-month cycle
+                                    if (monthsActive >= 12) {
+                                        var w12FcStart = m - 11;
+                                        var sum12Fc = 0;
+                                        for (var k12Fc = w12FcStart; k12Fc <= m; k12Fc++) {
+                                            sum12Fc += (pCoh.wapeHistory[k12Fc] || 0);
+                                        }
+                                        if (sum12Fc >= 200000000) {
+                                            pCoh.rank = "BP1";
+                                            pCoh.bp1Month = m;
+                                        }
+                                    }
+                                } else {
+                                    // 6-Month Cycle: evaluate 6-month personal WAPE
+                                    var w6Start = Math.max(1, m - 5);
+                                    var sum6 = 0;
+                                    for (var k6 = w6Start; k6 <= m; k6++) {
+                                        sum6 += (pCoh.wapeHistory[k6] || 0);
+                                    }
+                                    if (sum6 >= 200000000) {
+                                        pCoh.rank = "BP1";
+                                        pCoh.bp1Month = m;
+                                    }
+                                }
+                            } else if (pCoh.rank === "BP1") {
+                                var w12Start = Math.max(1, m - 11);
+                                var group12 = 0;
+                                // Personal 12m WAPE
+                                for (var k12 = w12Start; k12 <= m; k12++) {
+                                    group12 += (pCoh.wapeHistory[k12] || 0);
+                                }
+                                // If Founder, include direct/downline 12m WAPE
+                                if (pCoh.gen === 0) {
+                                    for (var subIdx = 1; subIdx < cohorts.length; subIdx++) {
+                                        var subCoh = cohorts[subIdx];
+                                        for (var sk12 = w12Start; sk12 <= m; sk12++) {
+                                            group12 += (subCoh.wapeHistory[sk12] || 0) * subCoh.count;
+                                        }
+                                    }
+                                    if (group12 >= 600000000) {
+                                        pCoh.rank = "BP3";
+                                    }
+                                } else {
+                                    if (cycleMonths === 12) {
+                                        // In 1-Year Cycle: recruits in year 1 -> BP1 at end of yr 1 -> recruits 3+ FCs in yr 2 -> BP3 at end of yr 2 (24 mos from birth)
+                                        if (monthsActive >= 24 && (wapeTarget * (1 + recruitCount)) >= 600000000) {
+                                            pCoh.rank = "BP3";
+                                        }
+                                    } else {
+                                        // In 6-Month Cycle: recruits in sem 1 -> BP1 at end of sem 1 -> BP3 at end of sem 2 (12 mos from birth)
+                                        if (monthsActive >= 12) {
+                                            pCoh.rank = "BP3";
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        // 7. Capture Semester Snapshot every 6 months (m = 6, 12, 18, ..., 120)
+                        if (m % 6 === 0) {
+                            var semNum = m / 6;
+                            var sStart = m - 5;
+                            var semPers = 0;
+                            var semOr = 0;
+                            var semQlb = 0;
+                            var semGb = 0;
+
+                            for (var sm = sStart; sm <= m; sm++) {
+                                semPers += cfPersonal[sm];
+                                semOr += cfOR[sm];
+                                semQlb += cfQLB[sm];
+                                semGb += cfGB[sm];
+                            }
+
+                            var activeFcCount = 0;
+                            var activeBpCount = 0;
+                            var totalNetworkCount = 0;
+                            for (var tIdx = 1; tIdx < cohorts.length; tIdx++) {
+                                var tc = cohorts[tIdx];
+                                totalNetworkCount += tc.count;
+                                if (tc.rank === "FC") activeFcCount += tc.count;
+                                else activeBpCount += tc.count;
+                            }
+
+                            semSnapshots.push({
+                                sem: semNum,
+                                year: Math.ceil(semNum / 2),
+                                semInYear: (semNum % 2 === 1) ? 1 : 2,
+                                rankStart: (semNum === 1) ? "FC" : semSnapshots[semNum - 2].rankEnd,
+                                rankEnd: founder.rank,
+                                activeFc: activeFcCount,
+                                activeBp: activeBpCount,
+                                totalNetwork: totalNetworkCount,
+                                personal: semPers,
+                                or: semOr,
+                                qlb: semQlb,
+                                gb: semGb,
+                                total: semPers + semOr + semQlb + semGb
+                            });
+                        }
+                    }
+
+                    // 8. Build Table HTML & Annual Recaps
+                    var isOneYearCycle = (cycleMonths === 12);
+                    var tableTitleEl = document.getElementById("tableBoxTitle");
+                    var tableSubEl = document.getElementById("tableBoxSubtitle");
+                    var tablePeriodTh = document.getElementById("tablePeriodHeader");
+
+                    if (isOneYearCycle) {
+                        if (tableTitleEl) tableTitleEl.textContent = "Tabel Proyeksi Income 10 Tahun (Tahun ke-1 s.d. Tahun ke-10)";
+                        if (tableSubEl) tableSubEl.innerHTML = "Menampilkan proyeksi tahunan langsung (<strong>Tahun ke-1</strong> s.d. <strong>Tahun ke-10</strong>) lengkap dengan total tahunan dan <strong>Rata-Rata / Bulan</strong>.";
+                        if (tablePeriodTh) tablePeriodTh.textContent = "Periode (Tahunan)";
+                    } else {
+                        if (tableTitleEl) tableTitleEl.textContent = "Tabel Proyeksi Income 10 Tahun (Semester 1–20 & Rekap Tahunan)";
+                        if (tableSubEl) tableSubEl.innerHTML = "Setiap periode 6 bulan (Semester 1–20) diikuti baris sorotan <strong>REKAP TAHUN KE-X (12 BULAN)</strong> dengan total tahunan dan <strong>Rata-Rata / Bulan</strong>.";
+                        if (tablePeriodTh) tablePeriodTh.textContent = "Periode (6 Bulan)";
+                    }
+
+                    var tbodyHtml = "";
+                    var annualData = [];
+                    var yrPers = 0, yrOr = 0, yrQlb = 0, yrGb = 0, yrTot = 0;
+                    var yrRankStart = "FC";
+                    var grandTotal10Yr = 0;
+
+                    for (var sIdx = 0; sIdx < semSnapshots.length; sIdx++) {
+                        var snap = semSnapshots[sIdx];
+                        var semAvg = snap.total / 6;
+
+                        if (snap.sem % 2 === 1) {
+                            yrRankStart = snap.rankStart;
+                        }
+
+                        yrPers += snap.personal;
+                        yrOr += snap.or;
+                        yrQlb += snap.qlb;
+                        yrGb += snap.gb;
+                        yrTot += snap.total;
+                        grandTotal10Yr += snap.total;
+
+                        var badgeFn = function (rk) {
+                            if (rk === "BP3") return '<span class="rank-badge rank-bp3">BP3</span>';
+                            if (rk === "BP1") return '<span class="rank-badge rank-bp1">BP1</span>';
+                            return '<span class="rank-badge rank-fc">FC</span>';
+                        };
+
+                        if (!isOneYearCycle) {
+                            var rankDisplay = (snap.rankStart === snap.rankEnd)
+                                ? badgeFn(snap.rankEnd)
+                                : badgeFn(snap.rankStart) + " &rarr; " + badgeFn(snap.rankEnd);
+
+                            tbodyHtml +=
+                                '<tr>' +
+                                    '<td class="font-sans" style="font-weight:700; color:#0F172A;">Semester ' + snap.sem + ' <span style="color:#64748B; font-weight:500;">(Thn ' + snap.year + ' &bull; S' + snap.semInYear + ')</span></td>' +
+                                    '<td class="text-center font-sans">' + rankDisplay + '</td>' +
+                                    '<td class="text-right">' +
+                                        '<strong>' + snap.activeFc.toLocaleString("id-ID") + ' FC</strong> / <strong style="color:#581C87;">' + snap.activeBp.toLocaleString("id-ID") + ' BP</strong>' +
+                                        '<span style="display:block; font-size:10px; color:#64748B;">Total Tim: ' + snap.totalNetwork.toLocaleString("id-ID") + '</span>' +
+                                    '</td>' +
+                                    '<td class="text-right" style="font-weight:600;">' + formatRupiah(snap.personal) + '</td>' +
+                                    '<td class="text-right" style="color:#EA5B0C; font-weight:600;">' + formatRupiah(snap.or) + '</td>' +
+                                    '<td class="text-right" style="color:#92400E; font-weight:600;">' + formatRupiah(snap.qlb) + '</td>' +
+                                    '<td class="text-right col-gb">' + formatRupiah(snap.gb) + '</td>' +
+                                    '<td class="text-right col-tot">' + formatRupiah(snap.total) + '</td>' +
+                                    '<td class="text-right col-avg">' + formatRupiah(semAvg) + ' / bln</td>' +
+                                '</tr>';
+                        }
+
+                        if (snap.sem % 2 === 0) {
+                            var yrNum = snap.year;
+                            var isMilestone = (yrNum === 5 || yrNum === 10);
+                            var yrAvgMonthly = yrTot / 12;
+
+                            if (isOneYearCycle) {
+                                var startMonth = ((yrNum - 1) * 12) + 1;
+                                var endMonth = yrNum * 12;
+                                var yrRankDisplay = (yrRankStart === snap.rankEnd)
+                                    ? badgeFn(snap.rankEnd)
+                                    : badgeFn(yrRankStart) + " &rarr; " + badgeFn(snap.rankEnd);
+                                var oneYrRowStyle = isMilestone ? ' style="background:#FFF7ED; font-weight:700;"' : '';
+
+                                tbodyHtml +=
+                                    '<tr' + oneYrRowStyle + '>' +
+                                        '<td class="font-sans" style="font-weight:800; color:#0F172A;">' +
+                                            'Tahun ke-' + yrNum + ' <span style="color:#64748B; font-weight:500;">(Bln ' + startMonth + '–' + endMonth + ')</span>' +
+                                            (isMilestone ? '<span style="margin-left:7px; background:#EA5B0C; color:#FFFFFF; font-size:9.5px; padding:2px 6px; border-radius:4px;">MILESTONE</span>' : '') +
+                                        '</td>' +
+                                        '<td class="text-center font-sans">' + yrRankDisplay + '</td>' +
+                                        '<td class="text-right">' +
+                                            '<strong>' + snap.activeFc.toLocaleString("id-ID") + ' FC</strong> / <strong style="color:#581C87;">' + snap.activeBp.toLocaleString("id-ID") + ' BP</strong>' +
+                                            '<span style="display:block; font-size:10px; color:#64748B;">Total Tim: ' + snap.totalNetwork.toLocaleString("id-ID") + '</span>' +
+                                        '</td>' +
+                                        '<td class="text-right" style="font-weight:600;">' + formatRupiah(yrPers) + '</td>' +
+                                        '<td class="text-right" style="color:#EA5B0C; font-weight:600;">' + formatRupiah(yrOr) + '</td>' +
+                                        '<td class="text-right" style="color:#92400E; font-weight:600;">' + formatRupiah(yrQlb) + '</td>' +
+                                        '<td class="text-right col-gb">' + formatRupiah(yrGb) + '</td>' +
+                                        '<td class="text-right col-tot">' + formatRupiah(yrTot) + '</td>' +
+                                        '<td class="text-right col-avg">' + formatRupiah(yrAvgMonthly) + ' / bln</td>' +
+                                    '</tr>';
+                            } else {
+                                var rowCls = isMilestone ? "row-annual-milestone" : "row-annual-recap";
+
+                                tbodyHtml +=
+                                    '<tr class="' + rowCls + '">' +
+                                        '<td colspan="3" class="font-sans" style="letter-spacing:0.03em;">' +
+                                            'REKAP TAHUN KE-' + yrNum + ' (12 BULAN)' +
+                                            (isMilestone ? '<span style="margin-left:8px; background:#EA5B0C; color:#FFFFFF; font-size:9.5px; padding:2px 7px; border-radius:4px;">MILESTONE THN ' + yrNum + '</span>' : '') +
+                                        '</td>' +
+                                        '<td class="text-right">' + formatRupiah(yrPers) + '</td>' +
+                                        '<td class="text-right" style="color:#EA5B0C;">' + formatRupiah(yrOr) + '</td>' +
+                                        '<td class="text-right" style="color:#92400E;">' + formatRupiah(yrQlb) + '</td>' +
+                                        '<td class="text-right" style="color:#581C87;">' + formatRupiah(yrGb) + '</td>' +
+                                        '<td class="text-right" style="font-size:12.5px;">' + formatRupiah(yrTot) + '</td>' +
+                                        '<td class="text-right" style="background:#D1FAE5; color:#065F46; font-size:12.5px;">' + formatRupiah(yrAvgMonthly) + ' / bln</td>' +
+                                    '</tr>';
+                            }
+
+                            annualData.push({
+                                year: yrNum,
+                                personal: yrPers,
+                                or: yrOr,
+                                qlb: yrQlb,
+                                gb: yrGb,
+                                total: yrTot,
+                                avgMonthly: yrAvgMonthly,
+                                teamSize: snap.totalNetwork
+                            });
+
+                            yrPers = 0;
+                            yrOr = 0;
+                            yrQlb = 0;
+                            yrGb = 0;
+                            yrTot = 0;
+                        }
+                    }
+
+                    lastAnnualSummary = annualData;
+                    document.getElementById("projectionTableBody").innerHTML = tbodyHtml;
+
+                    // 9. Update KPI Cards
+                    var y1 = annualData[0];
+                    var y5 = annualData[4];
+                    var y10 = annualData[9];
+
+                    document.getElementById("kpiYear1").textContent = formatRupiah(y1.avgMonthly);
+                    document.getElementById("kpiYear1Sub").textContent = "Total Tahun 1: " + formatShort(y1.total);
+
+                    document.getElementById("kpiYear5").textContent = formatRupiah(y5.avgMonthly);
+                    document.getElementById("kpiYear5Sub").textContent = "Total Tahun 5: " + formatShort(y5.total);
+
+                    document.getElementById("kpiYear10").textContent = formatRupiah(y10.avgMonthly);
+                    document.getElementById("kpiYear10Sub").textContent = "Total Tahun 10: " + formatShort(y10.total);
+
+                    document.getElementById("kpiTotal10").textContent = formatShort(grandTotal10Yr);
+                    document.getElementById("kpiTotal10Sub").textContent = "Total Jaringan: " + y10.teamSize.toLocaleString("id-ID") + " Agen";
+
+                    // 10. Update QLB Status Strip
+                    var qtrWapePerAgent = monthlyWapeRate * 3;
+                    var activeDirectProducers = (qtrWapePerAgent >= 50000000) ? (recruitCount + 1) : 0;
+                    var totalDirectQWape = activeDirectProducers * qtrWapePerAgent;
+                    var qlbPill = document.getElementById("qlbTierPill");
+                    var qlbDetail = document.getElementById("qlbDetailText");
+
+                    if (qtrWapePerAgent < 50000000) {
+                        qlbPill.textContent = "0% QLB (Di Bawah Syarat)";
+                        qlbPill.className = "pill pill-slate";
+                        qlbDetail.textContent = "WAPE per kuartal (" + formatShort(qtrWapePerAgent) + ") belum mencapai syarat minimal Rp 50 Jt/kuartal per Direct Producer.";
+                    } else if (activeDirectProducers >= 6 && totalDirectQWape >= 350000000) {
+                        qlbPill.textContent = "Tier 3 (30% QLB)";
+                        qlbPill.className = "pill pill-emerald";
+                        qlbDetail.textContent = activeDirectProducers + " Direct Producer @ " + formatShort(qtrWapePerAgent) + "/kuartal (Direct Unit: " + formatShort(totalDirectQWape) + "/kuartal >= Rp 350 Jt).";
+                    } else if (activeDirectProducers >= 4 && totalDirectQWape >= 250000000) {
+                        qlbPill.textContent = "Tier 2 (20% QLB)";
+                        qlbPill.className = "pill pill-orange";
+                        qlbDetail.textContent = activeDirectProducers + " Direct Producer @ " + formatShort(qtrWapePerAgent) + "/kuartal (Direct Unit: " + formatShort(totalDirectQWape) + "/kuartal >= Rp 250 Jt).";
+                    } else if (activeDirectProducers >= 2 && totalDirectQWape >= 150000000) {
+                        qlbPill.textContent = "Tier 1 (10% QLB)";
+                        qlbPill.className = "pill pill-orange";
+                        qlbDetail.textContent = activeDirectProducers + " Direct Producer @ " + formatShort(qtrWapePerAgent) + "/kuartal (Direct Unit: " + formatShort(totalDirectQWape) + "/kuartal >= Rp 150 Jt).";
+                    } else {
+                        qlbPill.textContent = "0% QLB (Di Bawah Syarat)";
+                        qlbPill.className = "pill pill-slate";
+                        qlbDetail.textContent = activeDirectProducers + " Direct Producer @ " + formatShort(qtrWapePerAgent) + "/kuartal (Direct Unit: " + formatShort(totalDirectQWape) + "/kuartal < Rp 150 Jt).";
+                    }
+
+                    var capLabel = (capVal === "unlimited") ? "Unlimited Direct" : ("Maks " + capVal + " Direct");
+                    var payLabel = (paymentMode === "annual") ? "Tahunan" : "Bulanan";
+                    document.getElementById("activeConfigSummary").textContent =
+                        prodLabel + " • " + payLabel + " • " + recruitCount + " Agen / " + cycleMonths + " Bln • " + capLabel;
+
+                    // 11. Render Annual Stacked Bar Chart below Table
+                    renderAnnualChart(annualData);
+
+                } catch (err) {
+                    if (errBanner) {
+                        errBanner.textContent = "Terjadi kesalahan perhitungan: " + (err && err.message ? err.message : String(err));
+                        errBanner.style.display = "block";
+                    }
+                }
+            };
+
+            function renderAnnualChart(annualData) {
+                var container = document.getElementById("annualChartContainer");
+                var wrapper = document.getElementById("chartWrapper");
+                var tooltip = document.getElementById("chartTooltip");
+                if (!container) return;
+
+                var maxVal = 100000000;
+                for (var i = 0; i < annualData.length; i++) {
+                    if (annualData[i].total > maxVal) maxVal = annualData[i].total;
+                }
+
+                var boardHtml = '<div class="bar-chart-board">';
+                var xAxisHtml = '<div class="bar-x-labels">';
+
+                for (var j = 0; j < annualData.length; j++) {
+                    var d = annualData[j];
+                    var totalPct = Math.max(4, Math.round((d.total / maxVal) * 92));
+                    var pPct = d.total > 0 ? (d.personal / d.total) * 100 : 0;
+                    var orPct = d.total > 0 ? (d.or / d.total) * 100 : 0;
+                    var qlbPct = d.total > 0 ? (d.qlb / d.total) * 100 : 0;
+                    var gbPct = d.total > 0 ? (d.gb / d.total) * 100 : 0;
+
+                    boardHtml +=
+                        '<div class="bar-col" data-idx="' + j + '">' +
+                            '<div class="bar-top-label">' + formatShort(d.total) + '</div>' +
+                            '<div class="bar-stack" style="height:' + totalPct + '%;">' +
+                                '<div class="bar-seg" style="height:' + pPct.toFixed(2) + '%; background:#10B981;"></div>' +
+                                '<div class="bar-seg" style="height:' + orPct.toFixed(2) + '%; background:#EA5B0C;"></div>' +
+                                '<div class="bar-seg" style="height:' + qlbPct.toFixed(2) + '%; background:#F59E0B;"></div>' +
+                                '<div class="bar-seg" style="height:' + gbPct.toFixed(2) + '%; background:#7C3AED;"></div>' +
+                            '</div>' +
+                        '</div>';
+
+                    xAxisHtml +=
+                        '<div class="bar-x-item">' +
+                            '<div class="bar-x-yr">Thn ' + d.year + '</div>' +
+                            '<div class="bar-x-team">' + d.teamSize.toLocaleString("id-ID") + ' agn</div>' +
+                        '</div>';
+                }
+
+                boardHtml += '</div>';
+                xAxisHtml += '</div>';
+                container.innerHTML = boardHtml + xAxisHtml;
+
+                // Attach hover tooltips
+                var cols = container.querySelectorAll(".bar-col");
+                for (var c = 0; c < cols.length; c++) {
+                    (function (colEl) {
+                        colEl.addEventListener("mousemove", function (e) {
+                            var idx = parseInt(colEl.getAttribute("data-idx"), 10);
+                            var item = annualData[idx];
+                            if (!item || !tooltip || !wrapper) return;
+                            var rect = wrapper.getBoundingClientRect();
+
+                            tooltip.innerHTML =
+                                '<div style="font-weight:800; color:#FB923C; border-bottom:1px solid #334155; padding-bottom:4px; margin-bottom:5px;">Tahun Ke-' + item.year + ' (' + item.teamSize.toLocaleString("id-ID") + ' Agen)</div>' +
+                                '<div>Personal Income: <strong>' + formatRupiah(item.personal) + '</strong></div>' +
+                                '<div>Overriding (OR): <strong>' + formatRupiah(item.or) + '</strong></div>' +
+                                '<div>QLB Kuartalan: <strong>' + formatRupiah(item.qlb) + '</strong></div>' +
+                                '<div>Generation Bonus: <strong>' + formatRupiah(item.gb) + '</strong></div>' +
+                                '<div style="border-top:1px solid #334155; margin-top:5px; padding-top:4px; color:#6EE7B7;">Total Tahun ' + item.year + ': <strong>' + formatRupiah(item.total) + '</strong></div>' +
+                                '<div style="color:#FDE68A;">Rata-Rata / Bulan: <strong>' + formatRupiah(item.avgMonthly) + '</strong></div>';
+
+                            var leftPos = e.clientX - rect.left + 14;
+                            if (leftPos + 235 > rect.width) {
+                                leftPos = e.clientX - rect.left - 240;
+                            }
+                            var topPos = Math.max(8, e.clientY - rect.top - 30);
+
+                            tooltip.style.left = Math.max(8, leftPos) + "px";
+                            tooltip.style.top = topPos + "px";
+                            tooltip.style.opacity = "1";
+                        });
+
+                        colEl.addEventListener("mouseleave", function () {
+                            if (tooltip) tooltip.style.opacity = "0";
+                        });
+                    })(cols[c]);
+                }
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", window.runSimulation);
+            } else {
+                window.runSimulation();
+            }
+        })();
+    </script>
+</body>
+</html>
