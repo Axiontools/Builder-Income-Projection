@@ -41,24 +41,28 @@
             --radius-sm: 6px;
         }
 
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
 
-        body {
+        html, body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--slate-50);
             color: var(--slate-900);
             line-height: 1.5;
             -webkit-font-smoothing: antialiased;
+            max-width: 100%;
+            overflow-x: clip;
         }
 
         .container {
+            width: 100%;
             max-width: 1440px;
             margin: 0 auto;
             padding: 0 20px;
+            min-width: 0;
         }
 
         /* Header */
@@ -69,6 +73,7 @@
             top: 0;
             z-index: 40;
             box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+            max-width: 100%;
         }
 
         .header-inner {
@@ -80,9 +85,15 @@
             padding: 12px 0;
         }
 
+        .brand-wrap {
+            min-width: 0;
+            max-width: 100%;
+        }
+
         .brand-logo-svg {
             height: 50px;
             width: auto;
+            max-width: 100%;
             display: block;
         }
 
@@ -287,15 +298,23 @@
         /* Workspace Grid */
         .main-grid {
             display: grid;
-            grid-template-columns: 350px 1fr;
+            grid-template-columns: 350px minmax(0, 1fr);
             gap: 22px;
             padding: 22px 0 40px;
             align-items: start;
+            max-width: 100%;
+            min-width: 0;
+        }
+
+        .main-grid > aside,
+        .main-grid > section {
+            min-width: 0;
+            max-width: 100%;
         }
 
         @media (max-width: 1060px) {
             .main-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
             }
         }
 
@@ -307,6 +326,8 @@
             padding: 18px;
             margin-bottom: 16px;
             box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+            min-width: 0;
+            max-width: 100%;
         }
 
         .panel-title {
@@ -318,6 +339,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 8px;
             padding-bottom: 10px;
             margin-bottom: 14px;
             border-bottom: 1px solid var(--slate-200);
@@ -331,6 +353,7 @@
             background: var(--axion-orange-soft);
             color: var(--axion-orange);
             border: 1px solid var(--axion-orange-border);
+            flex-shrink: 0;
         }
 
         .form-group {
@@ -345,6 +368,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 8px;
             font-size: 12px;
             font-weight: 700;
             color: var(--slate-700);
@@ -353,6 +377,7 @@
 
         .form-control {
             width: 100%;
+            max-width: 100%;
             background: #FFFFFF;
             border: 1px solid var(--slate-300);
             border-radius: var(--radius-md);
@@ -372,7 +397,7 @@
 
         .preset-row {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 6px;
             margin-top: 7px;
         }
@@ -405,6 +430,7 @@
             border-radius: 8px;
             padding: 8px 10px;
             line-height: 1.45;
+            overflow-wrap: anywhere;
         }
 
         .helper-warn {
@@ -422,20 +448,20 @@
         /* KPI Summary Cards */
         .kpi-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 14px;
             margin-bottom: 18px;
         }
 
         @media (max-width: 920px) {
             .kpi-grid {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
         @media (max-width: 520px) {
             .kpi-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
             }
         }
 
@@ -448,6 +474,7 @@
             flex-direction: column;
             justify-content: space-between;
             box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+            min-width: 0;
         }
 
         .kpi-card.kpi-highlight {
@@ -484,6 +511,7 @@
             color: var(--slate-900);
             margin: 8px 0 4px;
             letter-spacing: -0.02em;
+            overflow-wrap: anywhere;
         }
 
         .kpi-highlight .kpi-value {
@@ -516,6 +544,33 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        .status-strip-title {
+            font-size: 11px;
+            font-weight: 800;
+            color: #0F172A;
+        }
+
+        .status-strip-detail {
+            font-size: 11.5px;
+            color: #475569;
+            margin-top: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .status-strip-badge {
+            font-size: 11px;
+            font-weight: 700;
+            color: #334155;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            padding: 7px 11px;
+            border-radius: 9px;
+            max-width: 100%;
+            overflow-wrap: anywhere;
         }
 
         .pill {
@@ -549,6 +604,8 @@
             padding: 20px;
             margin-bottom: 20px;
             box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+            min-width: 0;
+            max-width: 100%;
         }
 
         .box-header {
@@ -558,24 +615,29 @@
             justify-content: space-between;
             gap: 12px;
             margin-bottom: 14px;
+            min-width: 0;
         }
 
         .box-title {
             font-size: 15px;
             font-weight: 800;
             color: var(--slate-900);
+            overflow-wrap: anywhere;
         }
 
         .box-subtitle {
             font-size: 12px;
             color: var(--slate-500);
             margin-top: 2px;
+            overflow-wrap: anywhere;
         }
 
         /* Table Styles */
         .table-wrap {
             width: 100%;
+            max-width: 100%;
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
             border: 1px solid var(--slate-200);
             border-radius: var(--radius-md);
         }
@@ -643,7 +705,7 @@
         .col-tot { background: rgba(255, 247, 237, 0.75); color: var(--slate-900); font-weight: 800; }
         .col-avg { background: rgba(236, 253, 245, 0.85); color: var(--emerald-800); font-weight: 900; }
 
-        /* Pure HTML/CSS Flex Stacked Bar Chart (Guaranteed Visible in Every Browser) */
+        /* Pure HTML/CSS Flex Stacked Bar Chart */
         .legend-row {
             display: flex;
             flex-wrap: wrap;
@@ -664,12 +726,15 @@
             height: 11px;
             border-radius: 3px;
             display: inline-block;
+            flex-shrink: 0;
         }
 
         .chart-wrapper {
             position: relative;
             width: 100%;
+            max-width: 100%;
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
             padding-top: 10px;
         }
 
@@ -690,6 +755,7 @@
 
         .bar-col {
             flex: 1;
+            min-width: 0;
             height: 100%;
             display: flex;
             flex-direction: column;
@@ -741,6 +807,7 @@
 
         .bar-x-item {
             flex: 1;
+            min-width: 0;
             text-align: center;
         }
 
@@ -772,24 +839,193 @@
             line-height: 1.5;
         }
 
+        /* Mobile & Tablet Ergonomic Adjustments (Maximum Safe Legible Font Sizes) */
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 12px;
+            }
+
+            .header-inner {
+                gap: 10px;
+                padding: 10px 0;
+            }
+
+            .brand-logo-svg {
+                height: 40px;
+            }
+
+            .badge-version {
+                font-size: 11.5px;
+            }
+
+            .header-actions {
+                width: 100%;
+                gap: 8px;
+            }
+
+            .header-actions .btn {
+                flex: 1 1 auto;
+                min-height: 42px;
+                font-size: 13px;
+                padding: 8px 10px;
+            }
+
+            .main-grid {
+                gap: 14px;
+                padding: 14px 0 28px;
+            }
+
+            .panel-card,
+            .content-box,
+            .status-strip {
+                padding: 14px;
+                margin-bottom: 14px;
+            }
+
+            .panel-title {
+                font-size: 13px;
+            }
+
+            .panel-tag {
+                font-size: 11px;
+            }
+
+            .form-label {
+                font-size: 13.5px;
+            }
+
+            .form-control {
+                min-height: 44px;
+                font-size: 14.5px;
+            }
+
+            .preset-btn {
+                min-height: 40px;
+                font-size: 12.5px;
+            }
+
+            .helper-box,
+            .helper-warn {
+                font-size: 13px;
+            }
+
+            .kpi-label {
+                font-size: 12px;
+            }
+
+            .kpi-value {
+                font-size: 20px;
+            }
+
+            .kpi-sub {
+                font-size: 13px;
+            }
+
+            .status-strip-title {
+                font-size: 12px;
+            }
+
+            .status-strip-detail,
+            .status-strip-badge {
+                font-size: 12.5px;
+            }
+
+            .pill {
+                font-size: 12px;
+            }
+
+            .box-title {
+                font-size: 16.5px;
+            }
+
+            .box-subtitle {
+                font-size: 13.5px;
+            }
+
+            table.sim-table {
+                font-size: 13px;
+            }
+
+            table.sim-table th {
+                font-size: 12px;
+                padding: 9px 10px;
+            }
+
+            table.sim-table td {
+                padding: 9px 10px;
+            }
+
+            .rank-badge {
+                font-size: 11px;
+            }
+
+            .legend-row {
+                gap: 10px;
+                font-size: 12.5px;
+            }
+
+            .bar-chart-board,
+            .bar-x-labels {
+                min-width: 520px;
+                gap: 6px;
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+
+            .bar-chart-board {
+                height: 245px;
+                padding-top: 24px;
+            }
+
+            .bar-top-label {
+                font-size: 10.5px;
+            }
+
+            .bar-stack {
+                width: 68%;
+                min-width: 24px;
+            }
+
+            .bar-x-yr {
+                font-size: 12px;
+            }
+
+            .bar-x-team {
+                font-size: 10.5px;
+            }
+
+            .chart-tooltip {
+                font-size: 12.5px;
+            }
+
+            .formula-card {
+                font-size: 13px;
+            }
+
+            .formula-card h4 {
+                font-size: 12px;
+            }
+        }
+
         /* Footer */
         .formula-footer {
             background: #FFFFFF;
             border-top: 1px solid var(--slate-200);
             padding: 24px 0 36px;
             margin-top: 12px;
+            max-width: 100%;
         }
 
         .formula-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 16px;
             margin-bottom: 20px;
         }
 
         @media (max-width: 900px) {
             .formula-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
             }
         }
 
@@ -801,6 +1037,8 @@
             font-size: 11.5px;
             color: var(--slate-600);
             line-height: 1.55;
+            min-width: 0;
+            overflow-wrap: anywhere;
         }
 
         .formula-card h4 {
@@ -840,6 +1078,7 @@
             pointer-events: none;
             transition: all 0.22s ease;
             z-index: 50;
+            max-width: calc(100% - 32px);
         }
 
         .toast.show {
@@ -915,8 +1154,8 @@
                         <span>Cara Bayar Premi Nasabah</span>
                     </label>
                     <select id="paymentModeSelect" class="form-control" onchange="runSimulation()">
-                        <option value="annual" selected>Tahunan (Annual - Langsung Cair)</option>
-                        <option value="monthly">Bulanan (Monthly - Cair Per Bulan)</option>
+                        <option value="annual" selected>Tahunan (Annual)</option>
+                        <option value="monthly">Bulanan (Monthly)</option>
                     </select>
                     <div id="paymentHelper" class="helper-box">
                         <strong>Tahunan:</strong> Komisi tahunan cair penuh di bulan closing; SYC cair di tahun ke-2.
@@ -1033,19 +1272,19 @@
 
             <!-- Qualification & Active Rule Strip -->
             <div class="status-strip">
-                <div>
+                <div style="min-width: 0; max-width: 100%;">
                     <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
-                        <span style="font-size: 11px; font-weight: 800; color: #0F172A;">STATUS QLB KUARTALAN:</span>
+                        <span class="status-strip-title">STATUS QLB KUARTALAN:</span>
                         <span id="qlbTierPill" class="pill pill-orange">Tier 2 (20% QLB)</span>
                         <span style="color: #CBD5E1;">|</span>
-                        <span style="font-size: 11px; font-weight: 800; color: #0F172A;">BONUS PRIBADI:</span>
+                        <span class="status-strip-title">BONUS PRIBADI:</span>
                         <span id="personalBonusPill" class="pill pill-emerald">MPB 30% + MYB 50% + MCB 25%</span>
                     </div>
-                    <p id="qlbDetailText" style="font-size: 11.5px; color: #475569; margin-top: 5px;">
+                    <p id="qlbDetailText" class="status-strip-detail">
                         Evaluasi kuartal kalender (Mar, Jun, Sep, Des) dari Direct Unit (Pribadi + Direct FC &ge; Rp 50 Jt/kuartal).
                     </p>
                 </div>
-                <div style="font-size: 11px; font-weight: 700; color: #334155; background: #F8FAFC; border: 1px solid #E2E8F0; padding: 7px 11px; border-radius: 9px;">
+                <div class="status-strip-badge">
                     <span id="activeConfigSummary">SECURE 60 MPP 5 (20%/15%) &bull; Tahunan &bull; 2 Agen / 6 Bln</span>
                 </div>
             </div>
@@ -1351,7 +1590,7 @@
                             count: 1,
                             rank: "FC",
                             cumPersonalWape: 0,
-                            wapeHistory: [], // 121-slot monthly WAPE per agent
+                            wapeHistory: [],
                             directRecruited: 0
                         }
                     ];
@@ -1362,7 +1601,6 @@
                     var cfQLB = new Array(121).fill(0);
                     var cfGB = new Array(121).fill(0);
 
-                    // Helper to schedule a policy commission stream (Annual upfront vs Monthly 1/12 installments)
                     function scheduleCommission(targetArray, closeMonth, fycAmount, sycAmount) {
                         if (paymentMode === "annual") {
                             if (closeMonth <= 120) targetArray[closeMonth] += fycAmount;
@@ -1381,12 +1619,12 @@
                     var semSnapshots = [];
 
                     for (var m = 1; m <= 120; m++) {
-                        // 1. Spawn new recruits at start of Cycle 2+ (Month 7, 13, 19... for 6m; Month 13, 25, 37... for 12m)
+                        // 1. Spawn new recruits at start of Cycle 2+
                         var newCohorts = [];
                         for (var cIdx = 0; cIdx < cohorts.length; cIdx++) {
                             var parent = cohorts[cIdx];
                             if (parent.gen >= 8) continue;
-                            var ageMonths = m - parent.birthMonth; // 0 in birth month
+                            var ageMonths = m - parent.birthMonth;
                             if (ageMonths >= cycleMonths && (ageMonths % cycleMonths === 0)) {
                                 if (parent.directRecruited < maxDirectCap) {
                                     var allowed = Math.min(recruitCount, maxDirectCap - parent.directRecruited);
@@ -1420,19 +1658,16 @@
 
                         for (var i = 0; i < cohorts.length; i++) {
                             var coh = cohorts[i];
-                            var age = m - coh.birthMonth; // 0..119
+                            var age = m - coh.birthMonth;
                             var inFirstCycle = (age < cycleMonths);
 
-                            // Determine if cohort produces in month m
                             var producesNow = false;
                             if (closingMode === "once") {
                                 producesNow = inFirstCycle;
                             } else {
-                                // Consistent every year
                                 if (cycleMonths === 12) {
-                                    producesNow = true; // 18M every month for 216M/yr
+                                    producesNow = true;
                                 } else {
-                                    // 6-month cycle: first 6 months of each 12-month anniversary year (age % 12 < 6)
                                     producesNow = ((age % 12) < 6);
                                 }
                             }
@@ -1446,14 +1681,11 @@
                             var unitSyc = unitMonthlyWape * sycRate;
 
                             if (coh.gen === 0) {
-                                // FOUNDER PERSONAL INCOME (FYC + MPB + MYB + MCB + SYC)
                                 if (unitMonthlyWape > 0) {
                                     var unitMpb = unitFyc * mpbRate;
-                                    // Schedule FYC + MPB + SYC
                                     scheduleCommission(cfPersonal, m, unitFyc + unitMpb, unitSyc);
                                 }
 
-                                // Check 6-month period boundary (m % 6 === 0) for MYB & MCB payout
                                 if (m % 6 === 0) {
                                     var halfStart = m - 5;
                                     var halfFycTotal = 0;
@@ -1475,7 +1707,6 @@
                                         if (paymentMode === "annual") {
                                             cfPersonal[m] += (mybBonus + mcbBonus);
                                         } else {
-                                            // Under monthly payment mode, collected share in closing half is 21/72; remaining 51/72 settles in next half
                                             cfPersonal[m] += (mybBonus + mcbBonus) * (21 / 72);
                                             if (m + 6 <= 120) {
                                                 cfPersonal[m + 6] += (mybBonus + mcbBonus) * (51 / 72);
@@ -1496,7 +1727,7 @@
                             }
                         }
 
-                        // 3. Leader Overriding (OR) — Strictly from FYC & SYC (never MPB/MYB/MCB)
+                        // 3. Leader Overriding (OR)
                         if (founderRankAtStart === "BP1") {
                             var orFycBp1 = (directFcWapeThisMonth * fycRate) * 0.12;
                             var orSycBp1 = (directFcWapeThisMonth * sycRate) * 0.06;
@@ -1507,7 +1738,7 @@
                             scheduleCommission(cfOR, m, orFycBp3, orSycBp3);
                         }
 
-                        // 4. Generation Bonus (GB) — BP3 Leader across BP3 Downline Generations 1..8
+                        // 4. Generation Bonus (GB)
                         if (founderRankAtStart === "BP3") {
                             var gbFycTotal = 0;
                             var gbSycTotal = 0;
@@ -1522,8 +1753,7 @@
                             }
                         }
 
-                        // 5. Quarterly Leader Bonus (QLB) — Calendar Quarter Ends (Month 3, 6, 9, 12, ...)
-                        // Evaluates ONLY Founder's personal WAPE + direct agents who are still FC
+                        // 5. Quarterly Leader Bonus (QLB)
                         if (m % 3 === 0 && founderRankAtStart !== "FC") {
                             var qStart = m - 2;
                             var founderQWape = 0;
@@ -1575,15 +1805,12 @@
                         }
 
                         // 6. Career Promotions at End of Month m
-                        // 6-Month Cycle: FC -> BP1 (>= 200M WAPE in 6 mos), BP1 -> BP3 (>= 600M group WAPE in 12 mos)
-                        // 1-Year Cycle: FC -> BP1 (>= 200M WAPE in 12 mos / 1 yr), BP1 -> BP3 after 12 mos as BP1 (>= 600M group WAPE)
                         for (var pIdx = 0; pIdx < cohorts.length; pIdx++) {
                             var pCoh = cohorts[pIdx];
                             var monthsActive = m - pCoh.birthMonth + 1;
 
                             if (pCoh.rank === "FC") {
                                 if (cycleMonths === 12) {
-                                    // 1-Year Cycle: evaluate 12-month personal WAPE at end of full 12-month cycle
                                     if (monthsActive >= 12) {
                                         var w12FcStart = m - 11;
                                         var sum12Fc = 0;
@@ -1596,7 +1823,6 @@
                                         }
                                     }
                                 } else {
-                                    // 6-Month Cycle: evaluate 6-month personal WAPE
                                     var w6Start = Math.max(1, m - 5);
                                     var sum6 = 0;
                                     for (var k6 = w6Start; k6 <= m; k6++) {
@@ -1610,11 +1836,9 @@
                             } else if (pCoh.rank === "BP1") {
                                 var w12Start = Math.max(1, m - 11);
                                 var group12 = 0;
-                                // Personal 12m WAPE
                                 for (var k12 = w12Start; k12 <= m; k12++) {
                                     group12 += (pCoh.wapeHistory[k12] || 0);
                                 }
-                                // If Founder, include direct/downline 12m WAPE
                                 if (pCoh.gen === 0) {
                                     for (var subIdx = 1; subIdx < cohorts.length; subIdx++) {
                                         var subCoh = cohorts[subIdx];
@@ -1627,12 +1851,10 @@
                                     }
                                 } else {
                                     if (cycleMonths === 12) {
-                                        // In 1-Year Cycle: recruits in year 1 -> BP1 at end of yr 1 -> recruits 3+ FCs in yr 2 -> BP3 at end of yr 2 (24 mos from birth)
                                         if (monthsActive >= 24 && (wapeTarget * (1 + recruitCount)) >= 600000000) {
                                             pCoh.rank = "BP3";
                                         }
                                     } else {
-                                        // In 6-Month Cycle: recruits in sem 1 -> BP1 at end of sem 1 -> BP3 at end of sem 2 (12 mos from birth)
                                         if (monthsActive >= 12) {
                                             pCoh.rank = "BP3";
                                         }
@@ -1641,7 +1863,7 @@
                             }
                         }
 
-                        // 7. Capture Semester Snapshot every 6 months (m = 6, 12, 18, ..., 120)
+                        // 7. Capture Semester Snapshot every 6 months
                         if (m % 6 === 0) {
                             var semNum = m / 6;
                             var sStart = m - 5;
@@ -1927,34 +2149,42 @@
                 xAxisHtml += '</div>';
                 container.innerHTML = boardHtml + xAxisHtml;
 
-                // Attach hover tooltips
+                function positionTooltip(colEl, clientX, clientY) {
+                    var idx = parseInt(colEl.getAttribute("data-idx"), 10);
+                    var item = annualData[idx];
+                    if (!item || !tooltip || !wrapper) return;
+                    var rect = wrapper.getBoundingClientRect();
+
+                    tooltip.innerHTML =
+                        '<div style="font-weight:800; color:#FB923C; border-bottom:1px solid #334155; padding-bottom:4px; margin-bottom:5px;">Tahun Ke-' + item.year + ' (' + item.teamSize.toLocaleString("id-ID") + ' Agen)</div>' +
+                        '<div>Personal Income: <strong>' + formatRupiah(item.personal) + '</strong></div>' +
+                        '<div>Overriding (OR): <strong>' + formatRupiah(item.or) + '</strong></div>' +
+                        '<div>QLB Kuartalan: <strong>' + formatRupiah(item.qlb) + '</strong></div>' +
+                        '<div>Generation Bonus: <strong>' + formatRupiah(item.gb) + '</strong></div>' +
+                        '<div style="border-top:1px solid #334155; margin-top:5px; padding-top:4px; color:#6EE7B7;">Total Tahun ' + item.year + ': <strong>' + formatRupiah(item.total) + '</strong></div>' +
+                        '<div style="color:#FDE68A;">Rata-Rata / Bulan: <strong>' + formatRupiah(item.avgMonthly) + '</strong></div>';
+
+                    var leftPos = clientX - rect.left + wrapper.scrollLeft + 14;
+                    if (leftPos + 235 > wrapper.scrollLeft + rect.width) {
+                        leftPos = clientX - rect.left + wrapper.scrollLeft - 240;
+                    }
+                    var minLeft = wrapper.scrollLeft + 8;
+                    var topPos = Math.max(8, clientY - rect.top - 30);
+
+                    tooltip.style.left = Math.max(minLeft, leftPos) + "px";
+                    tooltip.style.top = topPos + "px";
+                    tooltip.style.opacity = "1";
+                }
+
                 var cols = container.querySelectorAll(".bar-col");
                 for (var c = 0; c < cols.length; c++) {
                     (function (colEl) {
                         colEl.addEventListener("mousemove", function (e) {
-                            var idx = parseInt(colEl.getAttribute("data-idx"), 10);
-                            var item = annualData[idx];
-                            if (!item || !tooltip || !wrapper) return;
-                            var rect = wrapper.getBoundingClientRect();
+                            positionTooltip(colEl, e.clientX, e.clientY);
+                        });
 
-                            tooltip.innerHTML =
-                                '<div style="font-weight:800; color:#FB923C; border-bottom:1px solid #334155; padding-bottom:4px; margin-bottom:5px;">Tahun Ke-' + item.year + ' (' + item.teamSize.toLocaleString("id-ID") + ' Agen)</div>' +
-                                '<div>Personal Income: <strong>' + formatRupiah(item.personal) + '</strong></div>' +
-                                '<div>Overriding (OR): <strong>' + formatRupiah(item.or) + '</strong></div>' +
-                                '<div>QLB Kuartalan: <strong>' + formatRupiah(item.qlb) + '</strong></div>' +
-                                '<div>Generation Bonus: <strong>' + formatRupiah(item.gb) + '</strong></div>' +
-                                '<div style="border-top:1px solid #334155; margin-top:5px; padding-top:4px; color:#6EE7B7;">Total Tahun ' + item.year + ': <strong>' + formatRupiah(item.total) + '</strong></div>' +
-                                '<div style="color:#FDE68A;">Rata-Rata / Bulan: <strong>' + formatRupiah(item.avgMonthly) + '</strong></div>';
-
-                            var leftPos = e.clientX - rect.left + 14;
-                            if (leftPos + 235 > rect.width) {
-                                leftPos = e.clientX - rect.left - 240;
-                            }
-                            var topPos = Math.max(8, e.clientY - rect.top - 30);
-
-                            tooltip.style.left = Math.max(8, leftPos) + "px";
-                            tooltip.style.top = topPos + "px";
-                            tooltip.style.opacity = "1";
+                        colEl.addEventListener("click", function (e) {
+                            positionTooltip(colEl, e.clientX, e.clientY);
                         });
 
                         colEl.addEventListener("mouseleave", function () {
